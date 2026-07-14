@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Decision Wheel - 聚會決定輪盤</title>
+  
+  <!-- PWA & iOS Specific Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="決定輪盤">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icon.svg">
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <header>
+    <div class="logo">
+      <img src="icon.svg" alt="Logo">
+      <h1>聚會決定輪盤</h1>
+    </div>
+    <button class="pwa-btn" id="install-btn">安裝 App</button>
+  </header>
+
+  <main>
+    <!-- Preset Selection -->
+    <div class="select-container">
+      <select id="wheel-presets">
+        <option value="lunch">🍜 中午吃什麼？</option>
+        <option value="truth">😈 真心話大冒險</option>
+        <option value="payer">💵 誰來付錢？</option>
+        <option value="numbers">🎲 數字抽籤 (1-10)</option>
+        <option value="custom">✏️ 自訂清單</option>
+      </select>
+    </div>
+
+    <!-- The Spin Wheel -->
+    <div class="wheel-outer-container">
+      <div class="wheel-arrow"></div>
+      <canvas id="wheel-canvas" width="640" height="640"></canvas>
+      <div class="spin-center-btn" id="spin-btn">SPIN</div>
+    </div>
+
+    <!-- Options Manager -->
+    <div class="options-card">
+      <h2 class="options-title">編輯輪盤選項</h2>
+      <div class="add-option-row">
+        <input type="text" id="option-input" placeholder="輸入新選項..." maxlength="20">
+        <button class="btn-add" id="btn-add-option">新增</button>
+      </div>
+      <div class="options-list" id="options-container">
+        <!-- JS inserts options here -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Result Overlay Modal -->
+  <div class="result-modal" id="result-modal">
+    <div class="result-content">
+      <h2 style="font-size: 1.2rem; color: var(--text-dim);">恭喜抽中</h2>
+      <div class="winner-banner" id="winner-text">乾麵</div>
+      <button class="btn-close-result" id="btn-close-result">確定</button>
+    </div>
+  </div>
+
+  <!-- iOS PWA Install Guide Modal -->
+  <div class="modal" id="pwa-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">✕</button>
+      <h2 style="font-size: 1.2rem;">安裝至 iPhone 主畫面</h2>
+      <p style="color: var(--text-dim); font-size: 0.85rem; margin-bottom: 10px;">請使用 Safari 瀏覽器以獲得完整體驗：</p>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="step-num">1</div>
+          <div>點擊底部工具列的 <strong>分享圖示</strong> (⎙)</div>
+        </div>
+        <div class="modal-step">
+          <div class="step-num">2</div>
+          <div>在選項中選擇 <strong>「加入主畫面」</strong></div>
+        </div>
+        <div class="modal-step">
+          <div class="step-num">3</div>
+          <div>點擊右上角的 <strong>「新增」</strong> 即可！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

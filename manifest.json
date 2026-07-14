@@ -1,0 +1,18 @@
+{
+  "name": "Decision Wheel & Picker",
+  "short_name": "DecideWheel",
+  "description": "聚會隨機抽籤、決定輪盤。支援物理轉動音效與自訂清單。100% 離線可用。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0c1b",
+  "theme_color": "#fc4a1a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
